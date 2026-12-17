@@ -27,17 +27,29 @@ Errors: return `404` when the resource doesn't exist, `409` for a business confl
 `200 OK`
 ```json
 {
-  "studentId": "S123456",
+  "studentId": 1,
   "fullName": "Ahmed Al-Busaidi",
   "email": "s123456@student.squ.edu.om",
   "academicStatus": "ACTIVE",
   "completedCourses": ["COMP2101", "COMP3401"]
 }
 ```
-- `academicStatus`: one of `ACTIVE`, `PROBATION`, `SUSPENDED`, `GRADUATED`, `WITHDRAWN`.
-  Registration allows `ACTIVE` and `PROBATION` only.
+
+- `studentId`: a unique, automatically generated numeric ID (`Long`. The ID is assigned when a student is created and must be used consistently across all services.
+- `academicStatus`: one of `ACTIVE`, `PROBATION`, `SUSPENDED`, `GRADUATED`, `WITHDRAWN`. Registration allows `ACTIVE` and `PROBATION` only.
 - `completedCourses`: course codes the student has passed (used for the prerequisite check).
 - `404` if the student doesn't exist.
+
+### Authentication and authorization
+
+Student Service uses HTTP Basic authentication.
+
+- `USER` (Registration Service): read-only access (`GET`).
+- `ADMIN`: full access (`GET`, `POST`, `PUT`, `DELETE`).
+- `401` for missing or invalid credentials.
+- `403` for insufficient permissions.
+
+---
 
 ---
 
