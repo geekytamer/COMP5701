@@ -8,7 +8,6 @@ import jakarta.validation.constraints.Size;
 
 import java.util.List;
 
-/** Request DTO for administrative course creation and updates. */
 public record CourseRequest(
         @Size(max = 32) String courseCode,
         @NotBlank @Size(max = 160) String title,
