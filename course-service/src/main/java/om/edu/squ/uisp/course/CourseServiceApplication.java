@@ -16,10 +16,7 @@ public class CourseServiceApplication {
         SpringApplication.run(CourseServiceApplication.class, args);
     }
 
-    /**
-     * Insert the sample catalogue only when individual records are missing.
-     * Existing course records and seat counts are never overwritten on restart.
-     */
+
     @Bean
     CommandLineRunner seedCourses(CourseRepository repository) {
         return args -> {
