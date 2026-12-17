@@ -4,7 +4,6 @@ import om.edu.squ.uisp.course.model.Course;
 
 import java.util.List;
 
-/** Public course representation. Field names are part of docs/CONTRACTS.md. */
 public record CourseResponse(
         String courseCode,
         String title,
