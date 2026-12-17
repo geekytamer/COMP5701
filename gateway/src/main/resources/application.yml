@@ -1,0 +1,31 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: gateway
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: student-service
+              uri: lb://student-service
+              predicates: [ Path=/api/students/** ]
+            - id: course-service
+              uri: lb://course-service
+              predicates: [ Path=/api/courses/** ]
+            - id: finance-service
+              uri: lb://finance-service
+              predicates: [ Path=/api/finance/** ]
+            - id: registration-service
+              uri: lb://registration-service
+              predicates: [ Path=/ws/**, /api/registrations/** ]
+            - id: notification-service
+              uri: lb://notification-service
+              predicates: [ Path=/api/notifications/** ]
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/

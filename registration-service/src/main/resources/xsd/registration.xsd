@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Contract-first schema for the Registration SOAP service.
+     Each *Request / *Response pair becomes one WSDL operation. -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:tns="http://uisp.squ.edu.om/registration"
+           targetNamespace="http://uisp.squ.edu.om/registration"
+           elementFormDefault="qualified">
+
+    <!-- ===== Shared types ===== -->
+
+    <xs:simpleType name="EnrollmentStatus">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="ENROLLED"/>
+            <xs:enumeration value="DROPPED"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="FailureReason">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="STUDENT_NOT_FOUND"/>
+            <xs:enumeration value="STUDENT_NOT_ELIGIBLE"/>
+            <xs:enumeration value="COURSE_NOT_FOUND"/>
+            <xs:enumeration value="COURSE_NOT_OFFERED"/>
+            <xs:enumeration value="PREREQUISITES_NOT_MET"/>
+            <xs:enumeration value="NO_SEATS_AVAILABLE"/>
+            <xs:enumeration value="FINANCIAL_HOLD"/>
+            <xs:enumeration value="ALREADY_ENROLLED"/>
+            <xs:enumeration value="NOT_ENROLLED"/>
+            <xs:enumeration value="SERVICE_UNAVAILABLE"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:complexType name="Enrollment">
+        <xs:sequence>
+            <xs:element name="enrollmentId" type="xs:long"/>
+            <xs:element name="studentId" type="xs:string"/>
+            <xs:element name="courseCode" type="xs:string"/>
+            <xs:element name="semester" type="xs:string"/>
+            <xs:element name="status" type="tns:EnrollmentStatus"/>
+            <xs:element name="enrolledAt" type="xs:dateTime"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- ===== RegisterCourse ===== -->
+
+    <xs:element name="RegisterCourseRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="studentId" type="xs:string"/>
+                <xs:element name="courseCode" type="xs:string"/>
+                <xs:element name="semester" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="RegisterCourseResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="success" type="xs:boolean"/>
+                <xs:element name="enrollmentId" type="xs:long" minOccurs="0"/>
+                <xs:element name="status" type="tns:EnrollmentStatus" minOccurs="0"/>
+                <xs:element name="message" type="xs:string"/>
+                <xs:element name="failureReason" type="tns:FailureReason" minOccurs="0"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- ===== DropCourse ===== -->
+
+    <xs:element name="DropCourseRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="studentId" type="xs:string"/>
+                <xs:element name="courseCode" type="xs:string"/>
+                <xs:element name="semester" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="DropCourseResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="success" type="xs:boolean"/>
+                <xs:element name="message" type="xs:string"/>
+                <xs:element name="failureReason" type="tns:FailureReason" minOccurs="0"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- ===== GetStudentEnrollments ===== -->
+
+    <xs:element name="GetStudentEnrollmentsRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="studentId" type="xs:string"/>
+                <xs:element name="semester" type="xs:string" minOccurs="0"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="GetStudentEnrollmentsResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="enrollment" type="tns:Enrollment" minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>
