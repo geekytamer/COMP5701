@@ -19,7 +19,6 @@ public class Student {
     private Long studentId;
     private String fullName;
     private String email;
-    private String program;
     private String academicStatus;
 
     @ElementCollection(fetch = FetchType.EAGER)
