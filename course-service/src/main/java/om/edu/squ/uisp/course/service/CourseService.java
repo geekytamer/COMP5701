@@ -95,11 +95,7 @@ public class CourseService {
         courseRepository.delete(findCourse(courseCode));
     }
 
-    /**
-     * This operation is backed by a single conditional UPDATE statement.
-     * The database, not application-side read/modify/write logic, decides
-     * which concurrent caller gets the final seat.
-     */
+
     @Transactional
     public CourseResponse reserveSeat(String courseCode) {
         String code = normalizeRequired(courseCode, "courseCode");
@@ -114,7 +110,6 @@ public class CourseService {
         return CourseResponse.from(findCourse(code));
     }
 
-    /** Idempotently releases at most one occupied seat. */
     @Transactional
     public CourseResponse releaseSeat(String courseCode) {
         String code = normalizeRequired(courseCode, "courseCode");
