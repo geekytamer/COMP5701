@@ -9,13 +9,20 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
+import jakarta.persistence.PrePersist;
+import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
+import lombok.AccessLevel;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.util.ArrayList;
 import java.util.List;
 
 @Entity
 @Table(name = "courses")
+@Data
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Course {
 
     @Id
@@ -44,16 +51,20 @@ public class Course {
     private boolean active = true;
 
     @ElementCollection(fetch = FetchType.EAGER)
-    @CollectionTable(name = "course_prerequisites", joinColumns = @JoinColumn(name = "course_id"))
+    @CollectionTable(
+            name = "course_prerequisites",
+            joinColumns = @JoinColumn(name = "course_id")
+    )
     @Column(name = "prerequisite_code", nullable = false, length = 32)
     private List<String> prerequisites = new ArrayList<>();
 
-    protected Course() {
-        // Required by JPA.
-    }
-
-    public Course(String courseCode, String title, String department, int credits,
-                  int maxCapacity, int enrolledCount, List<String> prerequisites) {
+    public Course(String courseCode,
+                  String title,
+                  String department,
+                  int credits,
+                  int maxCapacity,
+                  int enrolledCount,
+                  List<String> prerequisites) {
         this.courseCode = normalizeCode(courseCode);
         this.title = title;
         this.department = department;
@@ -64,82 +75,17 @@ public class Course {
         this.active = true;
     }
 
-    public Long getId() {
-        return id;
-    }
-
-    public String getCourseCode() {
-        return courseCode;
-    }
-
-    public void setCourseCode(String courseCode) {
-        this.courseCode = normalizeCode(courseCode);
-    }
-
-    public String getTitle() {
-        return title;
-    }
-
-    public void setTitle(String title) {
-        this.title = title;
-    }
-
-    public String getDepartment() {
-        return department;
-    }
-
-    public void setDepartment(String department) {
-        this.department = department;
-    }
-
-    public int getCredits() {
-        return credits;
-    }
-
-    public void setCredits(int credits) {
-        this.credits = credits;
-    }
-
-    public int getMaxCapacity() {
-        return maxCapacity;
-    }
-
-    public void setMaxCapacity(int maxCapacity) {
-        this.maxCapacity = maxCapacity;
-    }
-
-    public int getEnrolledCount() {
-        return enrolledCount;
-    }
-
-    public void setEnrolledCount(int enrolledCount) {
-        this.enrolledCount = enrolledCount;
-    }
-
-    public boolean isActive() {
-        return active;
-    }
-
-    public void setActive(boolean active) {
-        this.active = active;
-    }
-
-    public List<String> getPrerequisites() {
-        return prerequisites == null ? List.of() : List.copyOf(prerequisites);
-    }
-
-    public void setPrerequisites(List<String> prerequisites) {
-        List<String> normalized = normalizePrerequisites(prerequisites);
-        if (this.prerequisites == null) {
-            this.prerequisites = new ArrayList<>();
-        } else {
-            this.prerequisites.clear();
-        }
-        this.prerequisites.addAll(normalized);
-    }
-
+    /** Calculates the number of seats that can still be reserved. */
     public int getRemainingSeats() {
         return Math.max(0, maxCapacity - enrolledCount);
+    }
+
+
+    @PrePersist
+    @PreUpdate
+    private void normalizeBeforeSave() {
+        this.courseCode = normalizeCode(this.courseCode);
+        this.prerequisites = normalizePrerequisites(this.prerequisites);
     }
 
     private static String normalizeCode(String value) {
@@ -150,6 +96,7 @@ public class Course {
         if (values == null) {
             return new ArrayList<>();
         }
+
         return new ArrayList<>(values.stream()
                 .filter(value -> value != null && !value.isBlank())
                 .map(String::trim)
