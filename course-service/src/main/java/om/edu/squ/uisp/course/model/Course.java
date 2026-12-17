@@ -51,20 +51,10 @@ public class Course {
     private boolean active = true;
 
     @ElementCollection(fetch = FetchType.EAGER)
-    @CollectionTable(
-            name = "course_prerequisites",
-            joinColumns = @JoinColumn(name = "course_id")
-    )
+    @CollectionTable(name = "course_prerequisites",joinColumns = @JoinColumn(name = "course_id"))
     @Column(name = "prerequisite_code", nullable = false, length = 32)
     private List<String> prerequisites = new ArrayList<>();
-
-    public Course(String courseCode,
-                  String title,
-                  String department,
-                  int credits,
-                  int maxCapacity,
-                  int enrolledCount,
-                  List<String> prerequisites) {
+    public Course(String courseCode,String title,String department,int credits,int maxCapacity,int enrolledCount,List<String> prerequisites) {
         this.courseCode = normalizeCode(courseCode);
         this.title = title;
         this.department = department;
@@ -75,33 +65,39 @@ public class Course {
         this.active = true;
     }
 
-    /** Calculates the number of seats that can still be reserved. */
     public int getRemainingSeats() {
+
+        
         return Math.max(0, maxCapacity - enrolledCount);
     }
 
+    
 
     @PrePersist
     @PreUpdate
     private void normalizeBeforeSave() {
         this.courseCode = normalizeCode(this.courseCode);
         this.prerequisites = normalizePrerequisites(this.prerequisites);
+
+        
     }
 
     private static String normalizeCode(String value) {
         return value == null ? null : value.trim().toUpperCase();
+        
     }
 
     private static List<String> normalizePrerequisites(List<String> values) {
+        
         if (values == null) {
             return new ArrayList<>();
         }
 
-        return new ArrayList<>(values.stream()
-                .filter(value -> value != null && !value.isBlank())
+        return new ArrayList<>(values.stream().filter(value -> value != null && !value.isBlank())
                 .map(String::trim)
                 .map(String::toUpperCase)
                 .distinct()
                 .toList());
+        
     }
 }
