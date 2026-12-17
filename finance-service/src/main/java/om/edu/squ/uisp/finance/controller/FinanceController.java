@@ -1,8 +1,8 @@
-package com.example.finance.controller;
+package om.edu.squ.uisp.finance.controller;
 
-import com.example.finance.model.PaymentRecord;
-import com.example.finance.model.TuitionAccount;
-import com.example.finance.service.FinanceService;
+import om.edu.squ.uisp.finance.service.FinanceService;
+import om.edu.squ.uisp.finance.model.PaymentRecord;
+import om.edu.squ.uisp.finance.model.TuitionAccount;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -63,7 +63,7 @@ public class FinanceController {
     }
 
     @ExceptionHandler(NoSuchElementException.class)
-    public ResponseEntity<Map<String, Object>> handleNotFound(NoSuchElementException ex) {
+    public ResponseEntity<?> handleNotFound(NoSuchElementException ex) {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of(
                 "title", "Resource not found",
                 "status", 404,
@@ -72,7 +72,7 @@ public class FinanceController {
     }
 
     @ExceptionHandler(IllegalArgumentException.class)
-    public ResponseEntity<Map<String, Object>> handleBadRequest(IllegalArgumentException ex) {
+    public ResponseEntity<?> handleBadRequest(IllegalArgumentException ex) {
         return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY).body(Map.of(
                 "title", "Validation failed",
                 "status", 422,
@@ -81,7 +81,7 @@ public class FinanceController {
     }
 
     @ExceptionHandler(IllegalStateException.class)
-    public ResponseEntity<Map<String, Object>> handleConflict(IllegalStateException ex) {
+    public ResponseEntity<?> handleConflict(IllegalStateException ex) {
         return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of(
                 "title", "Conflict",
                 "status", 409,
