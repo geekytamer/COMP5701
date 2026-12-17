@@ -49,7 +49,6 @@ public class CourseController {
                 .body("<?xml version=\"1.0\" encoding=\"UTF-8\"?><courses>" + items + "</courses>");
     }
 
-    /** Official JSON contract consumed by Registration Service's CourseClient. */
     @GetMapping(value = "/{courseCode}", produces = MediaType.APPLICATION_JSON_VALUE)
     public CourseResponse getCourse(@PathVariable String courseCode) {
         return courseService.getCourseByCode(courseCode);
@@ -108,14 +107,12 @@ public class CourseController {
         return ResponseEntity.ok().contentType(MediaType.APPLICATION_XML).body(xml);
     }
 
-    /** Official COMP5701 endpoint; the shorter legacy path remains supported. */
     @PostMapping(value = {"/{courseCode}/seats/reserve", "/{courseCode}/reserve"},
             produces = MediaType.APPLICATION_JSON_VALUE)
     public CourseResponse reserveSeat(@PathVariable String courseCode) {
         return courseService.reserveSeat(courseCode);
     }
 
-    /** Official COMP5701 endpoint; the shorter legacy path remains supported. */
     @PostMapping(value = {"/{courseCode}/seats/release", "/{courseCode}/release"},
             produces = MediaType.APPLICATION_JSON_VALUE)
     public CourseResponse releaseSeat(@PathVariable String courseCode) {
