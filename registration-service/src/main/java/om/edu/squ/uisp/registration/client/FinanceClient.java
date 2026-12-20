@@ -8,6 +8,6 @@ import org.springframework.web.bind.annotation.PathVariable;
 @FeignClient(name = "finance-service")
 public interface FinanceClient {
 
-    @GetMapping("/api/finance/students/{studentId}/status")
+    @GetMapping("/api/finance/accounts/{studentId}/obligations")
     FinancialStatusDto getFinancialStatus(@PathVariable("studentId") String studentId);
 }
